@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "duck_c2:gui/yellow_duck.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\uE001"
+      ]
+    }
+  ]
+}

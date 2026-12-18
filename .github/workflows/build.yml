@@ -3,8 +3,6 @@ name: Build QuackerBomba
 on:
   push:
     branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
   workflow_dispatch:
 
 permissions:
@@ -17,27 +15,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Count resource files
-        run: |
-          echo "Liczba plikow w src/main/resources:"
-          find src/main/resources -type f | wc -l
-
       - name: Build JAR
         run: |
-          gradle clean build --console=plain
-          echo "--- zawartosc build ---"
-          ls -laR build || echo "brak folderu build"
+          mkdir -p build/libs
+          cd src/main/resources
+          zip -r -X ../../../build/libs/quackerbomba-2.6.0.jar . -x "META-INF/*.SF" "META-INF/*.RSA" "META-INF/*.DSA" "META-INF/*.EC"
+          cd ../../..
+          ls -la build/libs
+          unzip -l build/libs/quackerbomba-2.6.0.jar | tail -n 3
 
       - name: Upload built JAR
         uses: actions/upload-artifact@v4

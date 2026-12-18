@@ -1,23 +1,21 @@
-QUACKERBOMBA - projekt Gradle do ponownego pakowania moda
+QUACKERBOMBA - Gradle repackaging project
 
-WYMAGANIA:
-- Java 21
-- Gradle (zainstalowany i dostępny w PATH)
+AUTOMATIC BUILD ON GITHUB:
+- Upload the contents of this folder to the root of your GitHub repository.
+- Keep the .github/workflows/build.yml file.
+- Push/commit to main or master, or open Actions and run "Build QuackerBomba".
+- Download the generated JAR from the workflow run's Artifacts section.
 
-BUDOWANIE:
-1. Otwórz PowerShell w tym folderze.
-2. Wpisz: gradle build
-3. Gotowy plik znajdziesz w: build\libs\quackerbomba-2.6.0.jar
+LOCAL BUILD:
+- Requires Java 21 and Gradle 8.10.2 (or compatible Gradle 8.x).
+- Run: gradle clean build
+- Output: build/libs/quackerbomba-2.6.0.jar
 
-EDYCJA:
-- Zasoby (np. pliki w assets/ i sounds/) edytuj w src/main/resources.
-- Możesz usuwać/dodawać zasoby, pamiętając, że usunięcie pliku wymaganego
-  przez mod może spowodować błędy.
-- Klasy .class są już skompilowane. Ten projekt ich nie dekompiluje
-  ani nie kompiluje ponownie. Do zmiany logiki moda potrzebne są źródła
-  Java lub dekompilacja i dalsza konfiguracja projektu Fabric Loom.
+IMPORTANT LIMITATION:
+This project repackages the compiled .class files and resources from the supplied
+JAR. It does not reconstruct the original Java source files and does not compile
+edited Java source. To change the mod's code, original sources or a decompiled
+and properly configured Fabric Loom project are still needed.
 
-LICENCJA:
-W archiwum zachowano oryginalne metadane/licencje dostarczone w JAR.
-Nie traktuj tego projektu jako zmiany ani zastąpienia licencji oryginalnych
-komponentów.
+Original metadata and license notices from the supplied archive are retained.
+This project does not replace the licenses of bundled components.

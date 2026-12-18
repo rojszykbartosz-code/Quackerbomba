@@ -1,0 +1,42 @@
+{
+	"required": true,
+	"package": "com.example.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ExampleClientMixin",
+		"EntityMixin",
+		"MouseHandlerMixin",
+		"PlayerNameTagMixin",
+		"KeyMappingAccessor",
+		"PlayerTabOverlayMixin",
+		"ChatComponentMixin",
+		"PlayerTeamMixin",
+		"PlayerScoreEntryMixin",
+		"GuiMixin",
+		"CameraMixin",
+		"KeyboardInputMixin",
+		"ClientCommonPacketListenerImplMixin",
+		"LevelRendererMixin",
+		"GameRendererMixin",
+		"LocalPlayerMixin",
+		"ClientLevelMixin",
+		"OverlayTextureMixin",
+		"PlayerRendererMixin",
+		"ScreenEffectRendererMixin",
+		"GuiGraphicsMixin",
+		"LivingEntityRendererMixin",
+		"LivingEntityJumpMixin",
+		"ItemInHandRendererMixin",
+		"ItemEntityRendererMixin",
+		"TitleScreenMixin",
+		"ReceivingLevelScreenMixin",
+		"ConnectScreenMixin",
+		"LoadingOverlayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

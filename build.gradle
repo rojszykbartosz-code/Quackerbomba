@@ -1,0 +1,25 @@
+plugins {
+    id 'base'
+}
+
+group = 'local.quackerbomba'
+version = '2.6.0'
+
+// This project repackages the already-compiled classes from the supplied JAR.
+// It does not recreate the original Java source code or recompile the mod.
+tasks.register('buildModJar', Jar) {
+    archiveBaseName = 'quackerbomba'
+    archiveVersion = project.version
+    archiveClassifier = ''
+    from('src/main/resources')
+
+    // Old JAR signatures are invalid after repackaging.
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.RSA'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.EC'
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('buildModJar')
+}
